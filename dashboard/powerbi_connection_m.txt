@@ -1,0 +1,5 @@
+let
+    Source = PostgreSQL.Database("localhost", "energy_db"),
+    vw_dashboard_summary = Source{[Schema="public",Item="vw_dashboard_summary"]}[Data]
+in
+    vw_dashboard_summary

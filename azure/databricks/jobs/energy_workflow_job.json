@@ -1,0 +1,31 @@
+{
+  "name": "energy-bronze-silver-gold",
+  "tasks": [
+    {
+      "task_key": "bronze_to_silver",
+      "notebook_task": {
+        "notebook_path": "/Workspace/energy/01_bronze_to_silver"
+      },
+      "job_cluster_key": "energy_cluster"
+    },
+    {
+      "task_key": "silver_to_gold",
+      "depends_on": [{ "task_key": "bronze_to_silver" }],
+      "notebook_task": {
+        "notebook_path": "/Workspace/energy/02_silver_to_gold"
+      },
+      "job_cluster_key": "energy_cluster"
+    }
+  ],
+  "job_clusters": [
+    {
+      "job_cluster_key": "energy_cluster",
+      "new_cluster": {
+        "spark_version": "13.3.x-scala2.12",
+        "node_type_id": "Standard_DS3_v2",
+        "num_workers": 1,
+        "autotermination_minutes": 30
+      }
+    }
+  ]
+}

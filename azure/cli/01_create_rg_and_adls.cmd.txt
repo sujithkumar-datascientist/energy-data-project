@@ -1,0 +1,13 @@
+@echo off
+REM --- Edit these ---
+set RG=rg-energy-data
+set LOC=westeurope
+set STORAGE=energydatalake83921
+
+az group create --name %RG% --location %LOC%
+
+REM ADLS Gen2 (HNS enabled) -- newer flag is --hns
+az storage account create --name %STORAGE% --resource-group %RG% --location %LOC% ^
+  --sku Standard_LRS --kind StorageV2 --hns true
+
+az storage account show --name %STORAGE% --resource-group %RG% --query isHnsEnabled -o tsv

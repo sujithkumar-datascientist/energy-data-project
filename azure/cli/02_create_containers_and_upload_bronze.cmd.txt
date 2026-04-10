@@ -1,0 +1,18 @@
+@echo off
+REM --- Edit these ---
+set RG=rg-energy-data
+set STORAGE=energydatalake83921
+
+REM Get key (do not echo it)
+for /f "delims=" %%i in ('az storage account keys list --resource-group %RG% --account-name %STORAGE% --query "[0].value" -o tsv') do set KEY=%%i
+
+az storage container create --name bronze --account-name %STORAGE% --account-key %KEY%
+az storage container create --name silver --account-name %STORAGE% --account-key %KEY%
+az storage container create --name gold   --account-name %STORAGE% --account-key %KEY%
+
+REM Upload bronze data
+az storage blob upload --account-name %STORAGE% --account-key %KEY% ^
+  --container-name bronze --name energy/energy.csv --file data/raw/energy.csv --overwrite true
+
+az storage blob list --account-name %STORAGE% --account-key %KEY% ^
+  --container-name bronze --prefix energy/ -o table

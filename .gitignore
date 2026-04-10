@@ -1,0 +1,19 @@
+# secrets
+.env
+
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# data (optional - choose what you want to publish)
+data/raw/
+data/processed/
+
+# power bi (optional if large)
+# dashboard/*.pbix
+
+# OS
+.DS_Store
+Thumbs.db
